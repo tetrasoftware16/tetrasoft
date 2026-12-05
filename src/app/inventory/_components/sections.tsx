@@ -86,7 +86,7 @@ export async function DemandSection() {
               {demand.map((d) => (
                 <tr key={d.id} className={cn(rowHover, d.shortfall > 0 && "bg-[#FFE7F2]/40 dark:bg-[#B3093C]/10")}>
                   <td className={cn(td, "max-w-0")}>
-                    <Link href={`/products/${d.id}`} className="block truncate font-medium text-fg hover:underline" title={d.name}>
+                    <Link href={`/products/${d.id}`} className="block truncate py-1.5 md:py-0 font-medium text-fg hover:underline" title={d.name}>
                       {d.name}
                     </Link>
                     <span className="text-xs text-muted">
@@ -217,7 +217,7 @@ export async function MovementsSection() {
                     <Badge tone={moveTone[m.type] ?? "neutral"}>{m.type[0].toUpperCase() + m.type.slice(1)}</Badge>
                   </td>
                   <td className={cn(td, "max-w-0 w-full")}>
-                    <Link href={`/products/${m.product_id}`} className="block truncate text-fg hover:underline" title={m.name}>
+                    <Link href={`/products/${m.product_id}`} className="block truncate py-1.5 md:py-0 text-fg hover:underline" title={m.name}>
                       {m.name}
                     </Link>
                   </td>

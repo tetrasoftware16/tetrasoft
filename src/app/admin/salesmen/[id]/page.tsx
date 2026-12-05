@@ -124,7 +124,7 @@ async function Orders({ id, range, status }: { id: string; range: DateRange; sta
                 scroll={false}
                 aria-current={status === c ? "true" : undefined}
                 className={cn(
-                  "inline-flex h-7 items-center rounded-md px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring",
+                  "inline-flex h-9 md:h-7 items-center rounded-md px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-ring",
                   status === c ? "bg-primary-soft text-primary" : "text-fg-2 hover:bg-hover hover:text-fg",
                 )}
               >

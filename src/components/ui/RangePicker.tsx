@@ -7,7 +7,7 @@ import { RANGE_PRESETS, type RangePreset } from "@/lib/range";
 import { cn } from "./cn";
 
 const pill =
-  "inline-flex h-7 items-center rounded px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none";
+  "inline-flex h-9 md:h-7 items-center rounded px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring motion-reduce:transition-none";
 
 /** Segmented Today / 7D / MTD / Last month / Custom control. Keeps other query params, drops paging. */
 export function RangePicker({ preset, from, to }: { preset: RangePreset; from: string; to: string }) {
@@ -65,11 +65,11 @@ export function RangePicker({ preset, from, to }: { preset: RangePreset; from: s
       {custom && (
         <form id="range-custom" onSubmit={onSubmit} className="flex items-center gap-1.5">
           <label className="sr-only" htmlFor="range-from">From</label>
-          <input id="range-from" name="from" type="date" required defaultValue={from} max={to} className="h-8 rounded-md border border-border bg-surface px-2 text-[13px] tabular-nums text-fg focus-visible:outline-2 focus-visible:outline-ring" />
+          <input id="range-from" name="from" type="date" required defaultValue={from} max={to} className="h-10 md:h-8 rounded-md border border-border bg-surface px-2 text-[13px] tabular-nums text-fg focus-visible:outline-2 focus-visible:outline-ring" />
           <span className="text-xs text-muted" aria-hidden="true">–</span>
           <label className="sr-only" htmlFor="range-to">To</label>
-          <input id="range-to" name="to" type="date" required defaultValue={to} className="h-8 rounded-md border border-border bg-surface px-2 text-[13px] tabular-nums text-fg focus-visible:outline-2 focus-visible:outline-ring" />
-          <button type="submit" className="h-8 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-fg transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <input id="range-to" name="to" type="date" required defaultValue={to} className="h-10 md:h-8 rounded-md border border-border bg-surface px-2 text-[13px] tabular-nums text-fg focus-visible:outline-2 focus-visible:outline-ring" />
+          <button type="submit" className="h-10 md:h-8 rounded-md bg-primary px-3 text-[13px] font-medium text-primary-fg transition-colors duration-150 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
             Apply
           </button>
         </form>

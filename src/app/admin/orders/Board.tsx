@@ -98,7 +98,40 @@ export function Board({ rows, bulk, now }: { rows: BoardRow[]; bulk: BulkAction[
         ) : null}
       </div>
 
-      <div className="overflow-x-auto">
+      <ul className="divide-y divide-border border-t border-border md:hidden" aria-label="Orders">
+        {rows.length > 0 && (
+          <li>
+            <label className="flex min-h-11 items-center gap-3 px-3 text-[13px] text-fg-2">
+              <input type="checkbox" className="size-5" checked={all} onChange={() => setPicked(all ? new Set() : new Set(rows.map((r) => r.id)))} />
+              Select all
+            </label>
+          </li>
+        )}
+        {rows.map((r) => {
+          const on = picked.has(r.id);
+          return (
+            <li key={r.id} className={cn("flex items-stretch", on && "bg-[#E4E2FF]/40 dark:bg-[#635BFF]/10")}>
+              <label className="grid w-12 shrink-0 place-items-center">
+                <input type="checkbox" className="size-5" aria-label={`Select order ${r.order_no}`} checked={on} onChange={() => toggle(r.id)} />
+              </label>
+              <Link href={`/admin/orders/${r.id}`} className="flex min-w-0 flex-1 items-start justify-between gap-3 py-3 pr-3 active:bg-hover">
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium text-fg">{r.shop}</span>
+                  <span className="mt-0.5 block text-[13px] text-fg-2 tabular-nums">
+                    #{r.order_no} · {r.items} items · <span className={AGE_CLASS[ageTone(r.created_at, now)]}>{age(r.created_at, now)} ago</span>
+                  </span>
+                </span>
+                <span className="shrink-0 space-y-1 text-right">
+                  <span className="block text-sm font-medium tabular-nums">{inr(r.grand_total)}</span>
+                  <OrderBadge status={r.status} />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-[13px]">
           <caption className="sr-only">Orders</caption>
           <thead className="text-xs text-fg-2">

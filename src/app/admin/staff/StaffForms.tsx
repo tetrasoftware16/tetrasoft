@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field, FormError, Input, Select } from "@/components/ui/Field";
 import type { Role } from "@/lib/auth";
@@ -35,12 +35,13 @@ export function CreateStaffForm() {
 
 export function StaffRowForm({ id, role, active, self }: { id: string; role: Role; active: boolean; self: boolean }) {
   const [state, action, pending] = useActionState(updateStaff, null);
+  const roleId = useId();
   return (
     <form action={action} className="flex flex-wrap items-center justify-end gap-2">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="current_active" value={String(active)} />
-      <label className="sr-only" htmlFor={`role-${id}`}>Role</label>
-      <Select id={`role-${id}`} name="role" defaultValue={role} disabled={self || pending} className="w-32"
+      <label className="sr-only" htmlFor={roleId}>Role</label>
+      <Select id={roleId} name="role" defaultValue={role} disabled={self || pending} className="w-32"
         onChange={(e) => e.currentTarget.form?.requestSubmit()}>
         {(Object.keys(ROLE_LABEL) as Role[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
       </Select>

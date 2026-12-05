@@ -51,7 +51,21 @@ async function Staff({ selfId }: { selfId: string }) {
     <>
       <Card>
         <CardHeader title={`${data.rows.length} users`} />
-        <div className="overflow-x-auto">
+        <ul className="divide-y divide-border border-t border-border md:hidden" aria-label="Staff">
+          {data.rows.map((r) => (
+            <li key={r.id} className="space-y-2 px-4 py-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{r.full_name || "Unnamed"}{r.id === selfId && <span className="ml-1.5 text-[13px] font-normal text-fg-2">(you)</span>}</p>
+                  <p className="text-[13px] text-fg-2">{r.login ?? "—"}</p>
+                </div>
+                <Badge tone={r.active ? "success" : "neutral"}>{r.active ? "Active" : "Inactive"}</Badge>
+              </div>
+              <StaffRowForm id={r.id} role={r.role} active={r.active} self={r.id === selfId} />
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full">
             <caption className="sr-only">Staff</caption>
             <thead>
